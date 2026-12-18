@@ -1,38 +1,335 @@
-.App {
-  text-align: center;
+
+/* =================================
+   1. GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+    background: #f0f7f5;
+    color: #263238;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    color: white;
+    background: #168b75;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+button:hover {
+    background: #106b5b;
+    transform: translateY(-2px);
 }
 
-.App-link {
-  color: #61dafb;
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #168b75;
+    box-shadow: 0 0 4px rgba(22, 139, 117, 0.3);
+}
+
+label {
+    font-weight: bold;
+    color: #455a64;
+}
+
+/* =================================
+   2. REGISTER PAGE
+================================= */
+
+.register-container {
+    width: 90%;
+    max-width: 430px;
+    margin: 65px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.register-container h1 {
+    text-align: center;
+    color: #176b5b;
+    margin-bottom: 25px;
+}
+
+.register-container input {
+    margin-bottom: 18px;
+}
+
+.register-container button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.register-container p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.register-container a {
+    color: #168b75;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =================================
+   3. LOGIN PAGE
+================================= */
+
+.login-container {
+    width: 90%;
+    max-width: 430px;
+    margin: 75px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.login-container h1 {
+    text-align: center;
+    color: #176b5b;
+    margin-bottom: 30px;
+}
+
+.login-container input {
+    margin-bottom: 20px;
+}
+
+.login-container button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.login-container p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-container a {
+    color: #168b75;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =================================
+   4. DASHBOARD PAGE
+================================= */
+
+.dashboard-container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.dashboard-container h1 {
+    text-align: center;
+    color: #176b5b;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.dashboard-container h2 {
+    color: #176b5b;
+    margin: 30px 0 20px;
+}
+
+.dashboard-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-buttons a {
+    text-decoration: none;
+}
+
+.dashboard-buttons button {
+    min-width: 130px;
+}
+
+/* Medicine cards */
+
+.medicine-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.medicine-card {
+    background: #f8fffd;
+    border: 1px solid #cce9e1;
+    border-left: 5px solid #168b75;
+    padding: 23px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.medicine-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.medicine-card h3 {
+    color: #176b5b;
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+.medicine-card p {
+    color: #455a64;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.medicine-card button {
+    margin: 6px 5px 0 0;
+}
+
+.medicine-card button:nth-of-type(2) {
+    background: #2878c7;
+}
+
+.medicine-card button:last-of-type {
+    background: #d9534f;
+}
+
+/* =================================
+   5. ADD MEDICINE PAGE
+================================= */
+
+.addmedicine-container {
+    width: 90%;
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.addmedicine-container h1 {
+    text-align: center;
+    color: #176b5b;
+    margin-bottom: 28px;
+}
+
+.addmedicine-container input,
+.addmedicine-container textarea,
+.addmedicine-container select {
+    margin-bottom: 18px;
+}
+
+.addmedicine-container textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.addmedicine-container button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* =================================
+   6. EDIT MEDICINE PAGE
+================================= */
+
+.editmedicine-container {
+    width: 90%;
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.editmedicine-container h1 {
+    text-align: center;
+    color: #176b5b;
+    margin-bottom: 28px;
+}
+
+.editmedicine-container input,
+.editmedicine-container textarea,
+.editmedicine-container select {
+    margin-bottom: 18px;
+}
+
+.editmedicine-container textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.editmedicine-container button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* =================================
+   7. RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    .register-container,
+    .login-container,
+    .addmedicine-container,
+    .editmedicine-container {
+        width: 94%;
+        margin: 25px auto;
+        padding: 23px;
+    }
+
+    .dashboard-container {
+        width: 96%;
+        padding: 18px;
+        margin: 20px auto;
+    }
+
+    .dashboard-container h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-buttons {
+        flex-direction: column;
+    }
+
+    .dashboard-buttons button {
+        width: 100%;
+    }
+
+    .medicine-list {
+        grid-template-columns: 1fr;
+    }
 }
